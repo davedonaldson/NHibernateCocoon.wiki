@@ -33,7 +33,6 @@ After NHibernateCocoon has been downloaded and installed into your project, you 
     </system.web>
 
     <system.webServer>
-        <validation validateIntegratedModeConfiguration="false" />
         <modules>
            <add name="NHibernateSessionModule" type="NHibernateCocoon.NHibernateSessionModule, NHibernateCocoon" />
         </modules>
