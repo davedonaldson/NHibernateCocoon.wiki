@@ -5,7 +5,8 @@ After NHibernateCocoon has been downloaded and installed into your project, you 
 ```xml
 <configuration>
     <configSections>
-        <section name="nhibernateCocoon" type="NHibernateCocoon.ConfigSectionHandler, NHibernateCocoon" />
+        <section name="nhibernateCocoon"
+                 type="NHibernateCocoon.ConfigSectionHandler, NHibernateCocoon" />
     </configSections>
 
     <nhibernateCocoon>
@@ -15,13 +16,15 @@ After NHibernateCocoon has been downloaded and installed into your project, you 
 
     <system.web>
         <httpModules>
-            <add name="NHibernateSessionModule" type="NHibernateCocoon.NHibernateSessionModule, NHibernateCocoon" />
+            <add name="NHibernateSessionModule"
+                 type="NHibernateCocoon.NHibernateSessionModule, NHibernateCocoon" />
         </httpModules>
     </system.web>
 
     <system.webServer>
         <modules>
-           <add name="NHibernateSessionModule" type="NHibernateCocoon.NHibernateSessionModule, NHibernateCocoon" />
+           <add name="NHibernateSessionModule"
+                type="NHibernateCocoon.NHibernateSessionModule, NHibernateCocoon" />
         </modules>
     </system.webServer>
 </configuration>
