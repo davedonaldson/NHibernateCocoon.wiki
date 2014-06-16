@@ -4,5 +4,5 @@ NHibernateCocoon offers a simplified, straightforward approach of using NHiberna
 
 If you're new here you should start with the following:
 
-* Downloading
-* Configuration
+* [Download](https://github.com/davedonaldson/NHibernateCocoon/wiki/Download)
+* [Configuration](https://github.com/davedonaldson/NHibernateCocoon/wiki/Configuration)
