@@ -16,7 +16,7 @@ Installing NHibernateCocoon from NuGet ensures the following dependencies are al
 
 After NHibernateCocoon has been downloaded and installed into your project, you need to add some configuration to your web.config or app.config:
 
-<configuration>
+`<configuration>
     <configSections>
         <section name="nhibernateCocoon" type="NHibernateCocoon.ConfigSectionHandler, NHibernateCocoon" />
     </configSections>
@@ -38,4 +38,4 @@ After NHibernateCocoon has been downloaded and installed into your project, you 
            <add name="NHibernateSessionModule" type="NHibernateCocoon.NHibernateSessionModule, NHibernateCocoon" />
         </modules>
     </system.webServer>
-</configuration>
+</configuration>`
