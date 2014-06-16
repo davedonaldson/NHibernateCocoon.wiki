@@ -1,4 +1,4 @@
-## Download the NuGet Package
+## Download and Install
 
 NHibernateCocoon is [available via the NuGet repository](https://www.nuget.org/packages/NHibernateCocoon) and is the preferred method of adding it to your projects. You can do this a couple different ways:
 
@@ -57,18 +57,17 @@ NOTE: NHibernate transactions are not used when reading data; they only occur wh
 
 The source code for NHibernateCocoon is managed using GitHub, which uses git for source control. To get the source code, you have a couple options:
 
-* Forking - If you'd like to modify NHibernateCocoon and contribute your changes back into it, then the best option is to fork the repository and issue a pull request.
+* Fork - If you'd like to modify NHibernateCocoon and contribute your changes back into it, then the best option is to [fork the repository](https://help.github.com/articles/fork-a-repo) and [issue a pull request](https://help.github.com/articles/using-pull-requests).
 
-Our source-control is Git using Github, and you have two options available. If you plan on modifying Fluent NHibernate and contributing back to us, then you're best forking our repository and sending us a pull request. You can find out more about that on the github guides site: forking and pull requests. The other option is a direct clone of our repository, but that will leave you in an awkward state if you ever do plan to contribute (but it's fine if you don't).
+* Clone - You can always pull down a direct clone of the repository, but doing so will leave you in an awkward state if you ever do plan to contribute back to the main project.
 
-Our repository is located at: http://github.com/jagregory/fluent-nhibernate
+The recommended approach is to fork the repository, located at [https://github.com/davedonaldson/NHibernateCocoon](https://github.com/davedonaldson/NHibernateCocoon). However, if you don't want to do that, you can direct clone the repository using one of the following git commands:
 
-Again, we recommend forking our repository; if you don't want to do that, you can do a direct clone:
+```
+git clone https://github.com/davedonaldson/NHibernateCocoon.git
+git clone git@github.com:davedonaldson/NHibernateCocoon.git
+```
 
-git clone git://github.com/jagregory/fluent-nhibernate.git
+Once you've got a copy of the repository on your local machine, the only way to build the project is using Visual Studio 2013. The solution file is located at src\NHibernateCocoon.sln.
 
-Once you've got a copy on your local machine, there are two ways you can do a build.
-
-If you have Ruby installed: The first time you build, you should run InstallGems.bat from the Fluent NHibernate root directory; this makes sure your machine has all the gems required to build successfully. Once that's completed, and for all subsequent builds, you need to run Build.bat; this batch file runs our Rake script which builds the standard NHibernate 2.0 version and outputs it in the build directory. For more options for building, see the details of our rake script.
-Without Ruby: Open up the src\FluentNHibernate.sln solution in Visual Studio and do a build, you can optionally run the tests too.
-Now that you've got Fluent NHibernate built, you just need to reference the FluentNHibernate.dll assembly in your project.
+## Running the Tests
