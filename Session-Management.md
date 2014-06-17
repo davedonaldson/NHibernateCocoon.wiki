@@ -40,7 +40,7 @@ However, using stateless NHibernate sessions comes at a cost:
 * No cascading operations
 * No interceptors or events
 
-If you're looking to use NHibernate simply as a way to avoid writing all the tedious raw ADO.NET code, it's possible stateless sessions might be a fit for you. NHibernateCocoon supports stateless NHibernate sessions through an HTTP module named `NHibernateStatelessSesionModule`.
+If you're looking to use NHibernate simply as a way to avoid writing all the tedious raw ADO.NET code, stateless sessions might be a fit for you. NHibernateCocoon supports stateless NHibernate sessions through an HTTP module named `NHibernateStatelessSesionModule`.
 
 To configure NHibernateCocoon to use stateless NHibernate sessions you need to add the `NHibernateStatelesSessionModule` to the `<httpModules>` and `<modules>` config sections:
 
