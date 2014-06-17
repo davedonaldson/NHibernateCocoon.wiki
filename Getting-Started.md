@@ -72,7 +72,7 @@ Once you've got a copy of the repository on your local machine, the only way to 
 
 ## Running the Tests
 
-The NHibernateCocoon source code includes a test project (NHibernateCocoon.Tests) you can use to see how NHibernateCocoon works against an actual database. The NHibernate.Tests project uses a self-contained [SQLite database](https://www.nuget.org/packages/System.Data.SQLite/), so you can run the tests immediately without having to setup a bigger RDBMS database.
+The NHibernateCocoon source code includes a test project (NHibernateCocoon.Tests) you can use to see how NHibernateCocoon works against an actual database. The NHibernate.Tests project uses a self-contained [SQLite database](https://www.nuget.org/packages/System.Data.SQLite/), so you can run the tests immediately without having to setup a larger RDBMS database.
 
 The test SQLite database is named Chinook.sqlite; named as such because it uses the [Chinook sample database](https://www.nuget.org/packages/ChinookDatabase.Sqlite/) for digital media data (artists, albums, tracks, etc).
 
