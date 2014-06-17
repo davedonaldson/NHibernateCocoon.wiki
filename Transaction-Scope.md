@@ -14,7 +14,7 @@ You can configure NHibernateCocoon to use request transaction scope by setting t
 
 ## Method Transaction Scope
 
-Using method transaction scope means that NHibernateCocoon will start and commit NHibernate transactions for each save, update, delete, etc during the request. Multiple saves, updates, and deletes results in multiple transactions during the request.
+Using method transaction scope means that NHibernateCocoon will start and commit NHibernate transactions for each save, update, delete, etc during the request. Multiple saves, updates, and deletes results in multiple transactions during the request. This approach gives you more fine-grained control over when data changes made in your database.
 
 You can configure NHibernateCocoon to use method transaction scope by setting the value of the `<transactionScope>` node in the `<nhibernateCocoon>` config section to "method":
 
