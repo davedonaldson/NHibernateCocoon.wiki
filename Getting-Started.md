@@ -77,3 +77,8 @@ The NHibernateCocoon source code includes a test project (NHibernateCocoon.Tests
 The test SQLite database is named Chinook.sqlite; named as such because it uses the [Chinook sample database](https://www.nuget.org/packages/ChinookDatabase.Sqlite/) for digital media data (artists, albums, tracks, etc).
 
 The test fixture in NHibernate.Tests makes a copy of the Chinook.sqlite database prior to running the tests and then deletes the working database copy after the tests are completed. This ensures the tests always have the exact same state before every run, allowing you to modify test data as needed while providing the same starting point and expected results every time.
+
+To view/manage data in the Chinook.sqlite database (or any SQLite database), we suggest either of the following free tools:
+
+* [SQLiteStudio](http://sqlitestudio.pl/)
+* [SQLite Database Browser](http://sqlitebrowser.org/)
