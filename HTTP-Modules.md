@@ -2,11 +2,11 @@ NHibernateCocoon comes with two HTTP modules, both of which are responsible for 
 
 ## NHibernateSessionModule
 
-The NHibernateSessionModule is an HTTP module that opens and closes a stateful NHibernate session during the request lifecycle. If `<nhibernateCocoon>` is configured with its `<transactionScope>` set to "request", then a transaction will start when the session is opened and will commit when the session closes.
+The NHibernateSessionModule is an HTTP module that opens and closes a stateful NHibernate session during the request lifecycle. If NHibernateCocoon is configured with its transaction scope set to "request", then a transaction will start when the session is opened and will commit when the session closes.
 
 ## NHibernateStatelessSessionModule
 
-The NHibernateStatelessSessionModule is an HTTP module that opens and closes a stateless NHibernate session during the request lifecycle. If `<nhibernateCocoon>` is configured with its `<transactionScope>` set to "request", then a transaction will start when the session is opened and will commit when the session closes.
+The NHibernateStatelessSessionModule is an HTTP module that opens and closes a stateless NHibernate session during the request lifecycle. If NHibernateCocoon is configured with its transaction scope set to "request", then a transaction will start when the session is opened and will commit when the session closes.
 
 ## More Info
 
