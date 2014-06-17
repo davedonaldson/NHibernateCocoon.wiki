@@ -71,3 +71,9 @@ git clone git@github.com:davedonaldson/NHibernateCocoon.git
 Once you've got a copy of the repository on your local machine, the only way to build the project is using Visual Studio 2013. The solution file is located at src\NHibernateCocoon.sln.
 
 ## Running the Tests
+
+The NHibernateCocoon source code includes a test project (NHibernateCocoon.Tests) you can use to see how NHibernateCocoon works against an actual database. The NHibernate.Tests project uses a self-contained [SQLite database](https://www.nuget.org/packages/System.Data.SQLite/), so you can run the tests immediately without having to setup a bigger RDBMS database.
+
+The test SQLite database is named Chinook.sqlite; named as such because it uses the [Chinook sample database](https://www.nuget.org/packages/ChinookDatabase.Sqlite/) for digital media data (artists, albums, tracks, etc).
+
+The test fixture in NHibernate.Tests makes a copy of the Chinook.sqlite database prior to running the tests and then deletes the working database copy after the tests are completed. This ensures the tests always have the exact same state before every run, allowing you to modify test data as needed while providing the same starting point and expected results every time.
