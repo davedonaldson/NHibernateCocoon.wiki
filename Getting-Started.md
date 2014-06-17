@@ -51,7 +51,9 @@ The `<nhibernateCocoon>` section contains the following elements:
   * **request** - Transactions are started at the beginning of the request and not committed until the end of the request. Multiple saves, updates, deletes, etc can occur during the same request and won't be committed until the request is done. This is the default setting.
   * **method** - Transactions are started and committed for each save, update, delete, etc during the request. Multiple saves, updates, and deletes results in multiple transactions during the request.
 
-NOTE: NHibernate transactions are not used when reading data; they only occur when data changes are required. In NHibernateCocoon, transactions are used in the following methods: Save(), SaveOrUpdate(), SaveAndEvict(), Evict(), Update(), Merge(), Delete().
+_NOTE: NHibernate transactions are not used when reading data; they only occur when data changes are required. In NHibernateCocoon, transactions are used in the following methods: Save(), SaveOrUpdate(), SaveAndEvict(), Evict(), Update(), Merge(), Delete()._
+
+**IMPORTANT:** NHibernateCocoon expects NHibernate to be configured in your web.config or app.config. NHibernateCocoon will then read the NHibernate config section and pass it along to FluentNHibernate to use when building the session factory.
 
 ## Source Control and Build
 
