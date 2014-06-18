@@ -235,6 +235,7 @@ var list = trackRepo.FindByProperty(propertyName, propertyValue, out totalItems)
 ### Retrieve entities based on the name and value of a property (with sorting)
 
 NHibernateRepository, NHibernateStatelessRepository
+
 ```csharp
 // Find tracks where the composer property is Foo Fighters, sorted alphabetically by name
 
@@ -250,6 +251,8 @@ var list = trackRepo.FindByProperty(propertyName, propertyValue, sorts, out tota
 ```
 
 ### Retrieve entities based on the name and value of a property (with sorting and paging)
+
+NHibernateRepository, NHibernateStatelessRepository
 
 ```csharp
 // Finds the first page of tracks (page size of 3) where the composer property is Foo Fighters, sorted alphabetically by name
@@ -269,6 +272,8 @@ var list = trackRepo.FindByProperty(propertyName, propertyValue, sorts, pageInde
 
 ### Save (insert) an entity
 
+NHibernateRepository, NHibernateStatelessRepository
+
 ```csharp
 // Saves a new playlist to the database
 
@@ -279,6 +284,8 @@ playlistRepo.Save(playlist);
 ```
 
 ### Save (insert) or update an entity
+
+NHibernateRepository only
 
 ```csharp
 // Saves or updates a playlist to the database
@@ -291,6 +298,8 @@ playlistRepo.SaveOrUpdate(playlist);
 
 ### Save (insert) an entity then evict it from cache
 
+NHibernateRepository only
+
 ```csharp
 // Saves a new playlist to the database then evicts it from the cache
 
@@ -302,6 +311,8 @@ playlistRepo.SaveAndEvict(playlist);
 
 ### Evict an entity from cache
 
+NHibernateRepository only
+
 ```csharp
 // Evicts a playlist from the cache
 
@@ -312,6 +323,8 @@ playlistRepo.Evict(playlist);
 ```
 
 ### Update an entity
+
+NHibernateRepository, NHibernateStatelessRepository
 
 ```csharp
 // Updates a playlist in the database
@@ -325,6 +338,8 @@ playlistRepo.Update(playlist);
 
 ### Merge an entity
 
+NHibernateRepository only
+
 ```csharp
 // Merges a playlist
 
@@ -336,6 +351,8 @@ playlistRepo.Merge(playlist);
 
 ### Delete an entity using its ID
 
+NHibernateRepository, NHibernateStatelessRepository
+
 ```csharp
 // Deletes playlist with ID 17 from the database
 
@@ -345,6 +362,8 @@ playlistRepo.Delete(17);
 ```
 
 ### Delete an entity using its object
+
+NHibernateRepository, NHibernateStatelessRepository
 
 ```csharp
 // Deletes playlist with ID 17 from the database
@@ -356,6 +375,8 @@ playlistRepo.Delete(playlist);
 ```
 
 ### Delete entities that match criteria
+
+NHibernateRepository, NHibernateStatelessRepository
 
 ```csharp
 // Deletes all playlists that contains Classical from the database
@@ -370,6 +391,8 @@ playlistRepo.Delete(criteria);
 
 ### Retrieve total number of entities that match criteria
 
+NHibernateRepository, NHibernateStatelessRepository
+
 ```csharp
 // Counts all tracks in the playlist with ID 8
 
@@ -382,6 +405,8 @@ var count = playlistTrackRepo.Count(criteria);
 ```
 
 ### Check if at least one entity exists that matches criteria
+
+NHibernateRepository, NHibernateStatelessRepository
 
 ```csharp
 // Checks if any customers exist from state California and country USA
