@@ -21,9 +21,9 @@ All examples below will use the standard NHibernateRepository class.
 ```csharp
 // Gets the album with ID 81
 
-var albumId = 81;
-
 var albumRepo = new NHibernateRepository<Album>();
+
+var albumId = 81;
 var album = albumRepo.Get(albumId);
 ```
 
@@ -32,10 +32,10 @@ var album = albumRepo.Get(albumId);
 ```csharp
 // Gets the artist with name Foo Fighters
 
+var artistRepo = new NHibernateRepository<Artist>();
+
 var propertyName = "Name";
 var propertyValue = "Foo Fighters";
-
-var artistRepo = new NHibernateRepository<Artist>();
 var artist = artistRepo.GetByProperty(propertyName, propertyValue);
 ```
 
@@ -44,11 +44,11 @@ var artist = artistRepo.GetByProperty(propertyName, propertyValue);
 ```csharp
 // Gets the email property for customer with ID 28
 
+var customerRepo = new NHibernateRepository<Customer>();
+
 var propertyName = "Email";
 var idName = "CustomerId";
 var idValue = 28;
-
-var customerRepo = new NHibernateRepository<Customer>();
 var customerEmail = customerRepo.GetProperty<string>(propertyName, idName, idValue);
 ```
 
@@ -57,11 +57,12 @@ var customerEmail = customerRepo.GetProperty<string>(propertyName, idName, idVal
 ```csharp
 // Gets the title, email, and country properties for employee with ID 6
 
+var employeeRepo = new NHibernateRepository<Employee>();
+
 var propertyNames = new[] { "Title, Email, Country" };
 var idName = "EmployeeId";
 var idValue = 6;
 
-var employeeRepo = new NHibernateRepository<Employee>();
 var properties = employeeRepo.GetProperties(propertyNames, idName, idValue);
 var values = (object[])properties[0];
 
@@ -188,4 +189,17 @@ var totalItems = 0;
 var pageIndex = 0;
 var pageSize = 2;
 var list = mediaTypeRepo.FindAll(sorts, pageIndex, pageSize, out totalItems);
+```
+
+### Retrieve entities based on the name and value of a property
+
+```csharp
+// Find tracks where the composer property is Foo Fighters
+
+var trackRepo = new NHibernateRepository<Track>();
+
+var propertyName = "Composer";
+var propertyValue = "Foo Fighters";
+var totalItems = 0;
+var list = trackRepo.FindByProperty(propertyName, propertyValue, out totalItems);
 ```
