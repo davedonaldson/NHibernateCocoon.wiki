@@ -12,11 +12,15 @@ var albumRepo = new NHibernateStatelessRepository<Album>();
 
 Both repository classes expose a public `Session` property for accessing the NHibernate session, thus making it easy to switch from one to the other if needed. Just keep in mind that the `Session` property on NHibernateRepository is of type `ISession` while the `Session` property on NHibernateStatelessRepository is of type `IStatelessSession`.
 
+_NOTE: Some methods exist in NHibernateRepository that do not exist in NHibernateStatelessRepository. These will be noted in the examples below._
+
 ## Examples
 
 All examples below will use the standard NHibernateRepository class.
 
 ### Retrieve an entity based on its ID
+
+NHibernateRepository, NHibernateStatelessRepository
 
 ```csharp
 // Gets the album with ID 81
@@ -28,6 +32,8 @@ var album = albumRepo.Get(albumId);
 ```
 
 ### Retrieve an entity based on the name and value of a property
+
+NHibernateRepository, NHibernateStatelessRepository
 
 ```csharp
 // Gets the artist with name Foo Fighters
@@ -41,6 +47,8 @@ var artist = artistRepo.GetByProperty(propertyName, propertyValue);
 
 ### Retrieve the value of a property from an entity
 
+NHibernateRepository, NHibernateStatelessRepository
+
 ```csharp
 // Gets the email property for customer with ID 28
 
@@ -53,6 +61,8 @@ var customerEmail = customerRepo.GetProperty<string>(propertyName, idName, idVal
 ```
 
 ### Retrieve the values of many properties of an entity
+
+NHibernateRepository, NHibernateStatelessRepository
 
 ```csharp
 // Gets the title, email, and country properties for employee with ID 6
@@ -73,6 +83,8 @@ var employeeCountry = values[2];
 
 ### Retrieve the first entity to match criteria
 
+NHibernateRepository, NHibernateStatelessRepository
+
 ```csharp
 // Finds the first genre where the name contains "ck"
 
@@ -86,6 +98,7 @@ var genre = genreRepo.FindFirst(criteria);
 
 ### Retrieve the first entity to match criteria (with sorting)
 
+NHibernateRepository, NHibernateStatelessRepository
 ```csharp
 // Finds the most recent invoice from Germany
 
