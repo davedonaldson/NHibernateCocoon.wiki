@@ -45,3 +45,19 @@ var idValue = 28;
 var customerRepo = new NHibernateRepository<Customer>();
 var customerEmail = customerRepo.GetProperty<string>(propertyName, idName, idValue);
 ```
+
+### Retrieve the values of many properties of an entity
+
+```csharp
+var propertyNames = new[] { "Title, Email, Country" };
+var idName = "EmployeeId";
+var idValue = 6;
+
+var employeeRepo = new NHibernateRepository<Employee>();
+var properties = employeeRepo.GetProperties(propertyNames, idName, idValue);
+var values = (object[])properties[0];
+
+var employeeTitle = values[0];
+var employeeEmail = values[1];
+var employeeCountry = values[2];
+```
