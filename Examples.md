@@ -232,8 +232,8 @@ var sorts = new NHibernateRepositorySortList { sortNameAsc };
 
 var propertyName = "Composer";
 var propertyValue = "Foo Fighters";
+var totalItems = 0;
 var pageIndex = 0;
 var pageSize = 3;
-var totalItems = 0;
 var list = trackRepo.FindByProperty(propertyName, propertyValue, sorts, pageIndex, pageSize, out totalItems);
 ```
