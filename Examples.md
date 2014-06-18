@@ -325,3 +325,16 @@ var playlistRepo = new NHibernateRepository<Playlist>();
 var playlist = playlistRepo.Get(17);
 playlistRepo.Delete(playlist);
 ```
+
+### Delete entities that match criteria
+
+```csharp
+// Deletes all playlists that contains Classical from the database
+
+var playlistRepo = new NHibernateRepository<Playlist>();
+
+var criteria = playlistRepo.Session.CreateCriteria<Playlist>();
+criteria.Add(Restrictions.Like("Name", "Classical"));
+
+playlistRepo.Delete(criteria);
+```
