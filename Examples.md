@@ -63,7 +63,6 @@ var employeeCountry = values[2];
 ```
 
 ### Retrieve the first entity to match criteria
-
 ```csharp
 var genreRepo = new NHibernateRepository<Genre>();
 
