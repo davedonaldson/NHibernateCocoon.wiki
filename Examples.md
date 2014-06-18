@@ -334,7 +334,7 @@ playlistRepo.Delete(playlist);
 var playlistRepo = new NHibernateRepository<Playlist>();
 
 var criteria = playlistRepo.Session.CreateCriteria<Playlist>();
-criteria.Add(Restrictions.Like("Name", "Classical"));
+criteria.Add(Restrictions.Like("Name", "%Classical%"));
 
 playlistRepo.Delete(criteria);
 ```
