@@ -99,6 +99,7 @@ var genre = genreRepo.FindFirst(criteria);
 ### Retrieve the first entity to match criteria (with sorting)
 
 NHibernateRepository, NHibernateStatelessRepository
+
 ```csharp
 // Finds the most recent invoice from Germany
 
@@ -115,6 +116,8 @@ var invoice = invoiceRepo.FindFirst(criteria, sorts);
 
 ### Retrieve entities that match criteria
 
+NHibernateRepository, NHibernateStatelessRepository
+
 ```csharp
 // Finds the line items that belong to invoice with ID 3
 
@@ -128,6 +131,8 @@ var list = invoiceLineRepo.Find(criteria, out totalItems);
 ```
 
 ### Retrieve entities that match criteria (with sorting)
+
+NHibernateRepository, NHibernateStatelessRepository
 
 ```csharp
 // Finds the line items that belong to invoice with ID 11, sorted by track ID in descending order
@@ -145,6 +150,8 @@ var list = invoiceLineRepo.Find(criteria, sorts, out totalItems);
 ```
 
 ### Retrieve entities that match criteria (with sorting and paging)
+
+NHibernateRepository, NHibernateStatelessRepository
 
 ```csharp
 // Finds the first page of line items (page size of 5) that belong to invoice with ID 12, sorted by track ID in ascending order
@@ -165,6 +172,8 @@ var list = invoiceLineRepo.Find(criteria, sorts, pageIndex, pageSize, out totalI
 
 ### Retrieve all entities
 
+NHibernateRepository, NHibernateStatelessRepository
+
 ```csharp
 // Finds all media types
 
@@ -175,6 +184,8 @@ var list = mediaType.FindAll(out totalItems);
 ```
 
 ### Retrieve all entities (with sorting)
+
+NHibernateRepository, NHibernateStatelessRepository
 
 ```csharp
 // Finds all media types, sorted alphabetically by name
@@ -189,6 +200,8 @@ var list = mediaTypeRepo.FindAll(sorts, out totalItems);
 ```
 
 ### Retrieve all entities (with sorting and paging)
+
+NHibernateRepository, NHibernateStatelessRepository
 
 ```csharp
 // Finds the first page of media types (page size of 2), sorted alphabetically by name
@@ -206,6 +219,8 @@ var list = mediaTypeRepo.FindAll(sorts, pageIndex, pageSize, out totalItems);
 
 ### Retrieve entities based on the name and value of a property
 
+NHibernateRepository, NHibernateStatelessRepository
+
 ```csharp
 // Find tracks where the composer property is Foo Fighters
 
@@ -219,6 +234,7 @@ var list = trackRepo.FindByProperty(propertyName, propertyValue, out totalItems)
 
 ### Retrieve entities based on the name and value of a property (with sorting)
 
+NHibernateRepository, NHibernateStatelessRepository
 ```csharp
 // Find tracks where the composer property is Foo Fighters, sorted alphabetically by name
 
