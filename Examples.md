@@ -203,3 +203,37 @@ var propertyValue = "Foo Fighters";
 var totalItems = 0;
 var list = trackRepo.FindByProperty(propertyName, propertyValue, out totalItems);
 ```
+
+### Retrieve entities based on the name and value of a property (with sorting)
+
+```csharp
+// Find tracks where the composer property is Foo Fighters, sorted alphabetically by name
+
+var trackRepo = new NHibernateRepository<Track>();
+
+var sortNameAsc = new NHibernateRepositorySort("Name", NHibernateRepositorySortDirection.Asc);
+var sorts = new NHibernateRepositorySortList { sortNameAsc };
+
+var propertyName = "Composer";
+var propertyValue = "Foo Fighters";
+var totalItems = 0;
+var list = trackRepo.FindByProperty(propertyName, propertyValue, sorts, out totalItems);
+```
+
+### Retrieve entities based on the name and value of a property (with sorting and paging)
+
+```csharp
+// Finds the first page of tracks (page size of 3) where the composer property is Foo Fighters, sorted alphabetically by name
+
+var trackRepo = new NHibernateRepository<Track>();
+
+var sortNameAsc = new NHibernateRepositorySort("Name", NHibernateRepositorySortDirection.Asc);
+var sorts = new NHibernateRepositorySortList { sortNameAsc };
+
+var propertyName = "Composer";
+var propertyValue = "Foo Fighters";
+var pageIndex = 0;
+var pageSize = 3;
+var totalItems = 0;
+var list = trackRepo.FindByProperty(propertyName, propertyValue, sorts, pageIndex, pageSize, out totalItems);
+```
