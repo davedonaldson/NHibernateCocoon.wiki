@@ -81,7 +81,7 @@ var employeeEmail = values[1];
 var employeeCountry = values[2];
 ```
 
-### Retrieve the first entity to match criteria
+### Retrieve the first entity that matches criteria
 
 NHibernateRepository, NHibernateStatelessRepository
 
@@ -96,7 +96,7 @@ criteria.Add(Restrictions.Like("Name", "%ck%"));
 var genre = genreRepo.FindFirst(criteria);
 ```
 
-### Retrieve the first entity to match criteria (with sorting)
+### Retrieve the first entity that matches criteria (with sorting)
 
 NHibernateRepository, NHibernateStatelessRepository
 
