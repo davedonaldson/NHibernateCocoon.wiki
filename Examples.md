@@ -98,3 +98,53 @@ var sorts = new NHibernateRepositorySortList { sortInvoiceDateDesc };
 
 var invoice = invoiceRepo.FindFirst(criteria, sorts);
 ```
+
+### Retrieve entities that match criteria
+
+```csharp
+// Finds the line items that belong to invoice with ID 3
+
+var invoiceLineRepo = new NHibernateRepository<InvoiceLine>();
+
+var criteria = invoiceLineRepo.Session.CreateCriteria<InvoiceLine>();
+criteria.Add(Restrictions.Eq("InvoiceId", 3));
+
+var totalItems = 0;
+var list = invoiceLineRepo.Find(criteria, out totalItems);
+```
+
+### Retrieve entities that match criteria (with sorting)
+
+```csharp
+// Finds the line items that belong to invoice with ID 11, sorted by track ID in descending order
+
+var invoiceLineRepo = new NHibernateRepository<InvoiceLine>();
+
+var criteria = invoiceLineRepo.Session.CreateCriteria<InvoiceLine>();
+criteria.Add(Restrictions.Eq("InvoiceId", 11));
+
+var sortTrackIdDesc = new NHibernateRepositorySort("TrackId", NHibernateRepositorySortDirection.Desc);
+var sorts = new NHibernateRepositorySortList { sortTrackIdDesc };
+
+var totalItems = 0;
+var list = invoiceLineRepo.Find(criteria, sorts, out totalItems);
+```
+
+### Retrieve entities that match criteria (with sorting and paging)
+
+```csharp
+// Finds the first page of line items (page size of 5) that belong to invoice with ID 12, sorted by track ID in ascending order
+
+var invoiceLineRepo = new NHibernateRepository<InvoiceLine>();
+
+var criteria = invoiceLineRepo.Session.CreateCriteria<InvoiceLine>();
+criteria.Add(Restrictions.Eq("InvoiceId", 12));
+
+var sortTrackIdAsc = new NHibernateRepositorySort("TrackId", NHibernateRepositorySortDirection.Asc);
+var sorts = new NHibernateRepositorySortList { sortTrackIdAsc };
+
+var totalItems = 0;
+var pageIndex = 0;
+var pageSize = 5;
+var list = invoiceLineRepo.Find(criteria, sorts, pageIndex, pageSize, out totalItems);
+```
