@@ -19,6 +19,8 @@ All examples below will use the standard NHibernateRepository class.
 ### Retrieve an entity based on its ID
 
 ```csharp
+// Gets the album with ID 81
+
 var albumId = 81;
 
 var albumRepo = new NHibernateRepository<Album>();
@@ -28,6 +30,8 @@ var album = albumRepo.Get(albumId);
 ### Retrieve an entity based on the name and value of a property
 
 ```csharp
+// Gets the artist with name Foo Fighters
+
 var propertyName = "Name";
 var propertyValue = "Foo Fighters";
 
@@ -38,6 +42,8 @@ var artist = artistRepo.GetByProperty(propertyName, propertyValue);
 ### Retrieve the value of a property from an entity
 
 ```csharp
+// Gets the email property for customer with ID 28
+
 var propertyName = "Email";
 var idName = "CustomerId";
 var idValue = 28;
@@ -49,6 +55,8 @@ var customerEmail = customerRepo.GetProperty<string>(propertyName, idName, idVal
 ### Retrieve the values of many properties of an entity
 
 ```csharp
+// Gets the title, email, and country properties for employee with ID 6
+
 var propertyNames = new[] { "Title, Email, Country" };
 var idName = "EmployeeId";
 var idValue = 6;
@@ -63,11 +71,30 @@ var employeeCountry = values[2];
 ```
 
 ### Retrieve the first entity to match criteria
+
 ```csharp
+// Finds the first genre where the name contains "ck"
+
 var genreRepo = new NHibernateRepository<Genre>();
 
 var criteria = genreRepo.Session.CreateCriteria<Genre>();
 criteria.Add(Restrictions.Like("Name", "%ck%"));
 
 var genre = genreRepo.FindFirst(criteria);
+```
+
+### Retrieve the first entity to match criteria (with sorting)
+
+```csharp
+// Finds the most recent invoice from Germany
+
+var invoiceRepo = new NHibernateRepository<Invoice>();
+
+var criteria = invoiceRepo.Session.CreateCriteria<Invoice>();
+criteria.Add(Restrictions.Eq("BillingCountry", "Germany"));
+
+var sortInvoiceDateDesc = new NHibernateRepositorySort("InvoiceDate", NHibernateRepositorySortDirection.Desc);
+var sorts = new NHibernateRepositorySortList { sortInvoiceDateDesc };
+
+var invoice = invoiceRepo.FindFirst(criteria, sorts);
 ```
