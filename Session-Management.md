@@ -42,21 +42,21 @@ However, using stateless NHibernate sessions comes at a cost:
 
 If you're looking to use NHibernate simply as a way to avoid writing all the tedious raw ADO.NET code, stateless sessions might be a fit for you. NHibernateCocoon supports stateless NHibernate sessions through an HTTP module named `NHibernateStatelessSesionModule`.
 
-To configure NHibernateCocoon to use stateless NHibernate sessions you need to add the `NHibernateStatelesSessionModule` to the `<httpModules>` and `<modules>` config sections:
+To configure NHibernateCocoon to use stateless NHibernate sessions you need to add the `NHibernateStatelessSesionModule` to the `<httpModules>` and `<modules>` config sections:
 
 ```xml
 <configuration>
     <system.web>
         <httpModules>
-            <add name="NHibernateStatelesSessionModule"
-                 type="NHibernateCocoon.NHibernateStatelesSessionModule, NHibernateCocoon" />
+            <add name="NHibernateStatelessSesionModule"
+                 type="NHibernateCocoon.NHibernateStatelessSesionModule, NHibernateCocoon" />
         </httpModules>
     </system.web>
 
     <system.webServer>
         <modules>
-           <add name="NHibernateStatelesSessionModule"
-                type="NHibernateCocoon.NHibernateStatelesSessionModule, NHibernateCocoon" />
+           <add name="NHibernateStatelessSesionModule"
+                type="NHibernateCocoon.NHibernateStatelessSesionModule, NHibernateCocoon" />
         </modules>
     </system.webServer>
 </configuration>
