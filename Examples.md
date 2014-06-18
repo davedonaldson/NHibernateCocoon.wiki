@@ -263,7 +263,7 @@ playlistRepo.SaveOrUpdate(playlist);
 ### Save (insert) an entity then evict it from cache
 
 ```csharp
-// Saves a playlist to the database then evicts it from the cache
+// Saves a new playlist to the database then evicts it from the cache
 
 var playlistRepo = new NHibernateRepository<Playlist>();
 
