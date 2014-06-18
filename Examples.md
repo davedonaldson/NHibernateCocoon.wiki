@@ -148,3 +148,44 @@ var pageIndex = 0;
 var pageSize = 5;
 var list = invoiceLineRepo.Find(criteria, sorts, pageIndex, pageSize, out totalItems);
 ```
+
+### Retrieve all entities
+
+```csharp
+// Finds all media types
+
+var mediaTypeRepo = new NHibernateRepository<MediaType>();
+
+var totalItems = 0;
+var list = mediaType.FindAll(out totalItems);
+```
+
+### Retrieve all entities (with sorting)
+
+```csharp
+// Finds all media types, sorted alphabetically by name
+
+var mediaTypeRepo = new NHibernateRepository<MediaType>();
+
+var sortNameAsc = new NHibernateRepositorySort("Name", NHibernateRepositorySortDirection.Asc);
+var sorts = new NHibernateRepositorySortList { sortNameAsc };
+
+var totalItems = 0;
+var list = mediaTypeRepo.FindAll(sorts, out totalItems);
+```
+
+### Retrieve all entities (with sorting and paging)
+
+```csharp
+// Finds the first page of media types (page size of 2), sorted alphabetically by name
+
+var mediaTypeRepo = new NHibernateRepository<MediaType>();
+
+var sortNameAsc = new NHibernateRepositorySort("Name", NHibernateRepositorySortDirection.Asc);
+var sorts = new NHibernateRepositorySortList { sortNameAsc };
+
+var totalItems = 0;
+var pageIndex = 0;
+var pageSize = 2;
+var list = mediaTypeRepo.FindAll(sorts, pageIndex, pageSize, out totalItems);
+```
