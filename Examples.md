@@ -338,3 +338,30 @@ criteria.Add(Restrictions.Like("Name", "%Classical%"));
 
 playlistRepo.Delete(criteria);
 ```
+
+### Retrieve total number of entities that match criteria
+
+```csharp
+// Counts all tracks in the playlist with ID 8
+
+var playlistTrackRepo = new NHibernateRepository<PlaylistTrack>();
+
+var criteria = playlistTrackRepo.Session.CreateCriteria<PlaylistTrack>();
+criteria.Add(Restrictions.Eq("PlaylistId", 8));
+
+var count = playlistTrackRepo.Count(criteria);
+```
+
+### Check if at least one entity exists that matches criteria
+
+```csharp
+// Checks if any customers exist from state California and country USA
+
+var customerRepo = new NHibernateRepository<Customer>();
+
+var criteria = customerRepo.Session.CreateCriteria<Customer>();
+criteria.Add(Restrictions.Eq("State", "CA"));
+criteria.Add(Restrictions.Eq("Country", "USA"));
+
+var exists = customerRepo.Exists(criteria);
+```
