@@ -61,3 +61,14 @@ var employeeTitle = values[0];
 var employeeEmail = values[1];
 var employeeCountry = values[2];
 ```
+
+### Retrieve the first entity to match criteria
+
+```csharp
+var genreRepo = new NHibernateRepository<Genre>();
+
+var criteria = genreRepo.Session.CreateCriteria<Genre>();
+criteria.Add(Restrictions.Like("Name", "%ck%"));
+
+var genre = genreRepo.FindFirst(criteria);
+```
