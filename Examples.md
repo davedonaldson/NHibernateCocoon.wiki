@@ -241,7 +241,7 @@ var list = trackRepo.FindByProperty(propertyName, propertyValue, sorts, pageInde
 ### Save (insert) an entity
 
 ```csharp
-// Saves a playlist to the database
+// Saves a new playlist to the database
 
 var playlistRepo = new NHibernateRepository<Playlist>();
 
