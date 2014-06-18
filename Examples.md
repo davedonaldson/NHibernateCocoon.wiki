@@ -1,0 +1,47 @@
+## Repository Classes
+
+Using NHibernateCocoon to get data in and out of your database is very simple and in many cases is only a couple lines of code. If you're using standard stateful NHibernate sessions, you'll need to use the `NHibernateRepository` class (this is most people), but if you're using stateless NHibernate sessions, you'll need to use the `NHibernateStatelessRepository` class.
+
+```csharp
+// Typical repository for albums
+var albumRepo = new NHibernateRepository<Album>();
+
+// But do this if using stateless sessions
+var albumRepo = new NHibernateStatelessRepository<Album>();
+```
+
+Both repository classes expose a public `Session` property for accessing the NHibernate session, thus making it easy to switch from one to the other if needed. Just keep in mind that the `Session` property on NHibernateRepository is of type `ISession` while the `Session` property on NHibernateStatelessRepository is of type `IStatelessSession`.
+
+## Examples
+
+All examples below will use the standard NHibernateRepository class.
+
+### Retrieve an entity based on its ID
+
+```csharp
+var albumId = 81;
+
+var albumRepo = new NHibernateRepository<Album>();
+var album = albumRepo.Get(albumId);
+```
+
+### Retrieve an entity based on the name and value of a property
+
+```csharp
+var propertyName = "Name";
+var propertyValue = "Foo Fighters";
+
+var artistRepo = new NHibernateRepository<Artist>();
+var artist = artistRepo.GetByProperty(propertyName, propertyValue);
+```
+
+### Retrieve the value of a property from an entity
+
+```csharp
+var propertyName = "Email";
+var idName = "CustomerId";
+var idValue = 28;
+
+var customerRepo = new NHibernateRepository<Customer>();
+var customerEmail = customerRepo.GetProperty<string>(propertyName, idName, idValue);
+```
