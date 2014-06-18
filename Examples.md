@@ -237,3 +237,91 @@ var pageIndex = 0;
 var pageSize = 3;
 var list = trackRepo.FindByProperty(propertyName, propertyValue, sorts, pageIndex, pageSize, out totalItems);
 ```
+
+### Save (insert) an entity
+
+```csharp
+// Saves a playlist to the database
+
+var playlistRepo = new NHibernateRepository<Playlist>();
+
+var playlist = new Playlist { Name = "New Playlist" };
+playlistRepo.Save(playlist);
+```
+
+### Save (insert) or update an entity
+
+```csharp
+// Saves or updates a playlist to the database
+
+var playlistRepo = new NHibernateRepository<Playlist>();
+
+var playlist = new Playlist { Name = "New Playlist" };
+playlistRepo.SaveOrUpdate(playlist);
+```
+
+### Save (insert) an entity then evict it from cache
+
+```csharp
+// Saves a playlist to the database then evicts it from the cache
+
+var playlistRepo = new NHibernateRepository<Playlist>();
+
+var playlist = new Playlist { Name = "New Playlist" };
+playlistRepo.SaveAndEvict(playlist);
+```
+
+### Evict an entity from cache
+
+```csharp
+// Evicts a playlist from the cache
+
+var playlistRepo = new NHibernateRepository<Playlist>();
+
+var playlist = playlistRepo.Get(17);
+playlistRepo.Evict(playlist);
+```
+
+### Update an entity
+
+```csharp
+// Updates a playlist in the database
+
+var playlistRepo = new NHibernateRepository<Playlist>();
+
+var playlist = playlistRepo.Get(17);
+playlist.Name = "Updated Playlist";
+playlistRepo.Update(playlist);
+```
+
+### Merge an entity
+
+```csharp
+// Merges a playlist
+
+var playlistRepo = new NHibernateRepository<Playlist>();
+
+var playlist = playlistRepo.Get(17);
+playlistRepo.Merge(playlist);
+```
+
+### Delete an entity using its ID
+
+```csharp
+// Deletes playlist with ID 17 from the database
+
+var playlistRepo = new NHibernateRepository<Playlist>();
+
+playlistRepo.Delete(17);
+```
+
+### Delete an entity using its object
+
+```csharp
+// Deletes playlist with ID 17 from the database
+
+var playlistRepo = new NHibernateRepository<Playlist>();
+
+var playlist = playlistRepo.Get(17);
+playlistRepo.Delete(playlist);
+```
