@@ -2,7 +2,7 @@ By default, NHibernate employs a stateful session during a request. This is what
 
 ## Stateful Sessions
 
-As mentioned above, stateful sessions are what allow NHibernate to provide many of its key features, which is what most people will want and need. NHibernateCocoon supports stateful NHibernate sessions through an HTTP module named `NHibernateSesionModule`.
+As mentioned above, stateful sessions are what allow NHibernate to provide many of its key features, which is what most people will want and need. NHibernateCocoon supports stateful NHibernate sessions through an HTTP module named `NHibernateSessionModule`.
 
 To configure NHibernateCocoon to use stateful NHibernate sessions you need to add the `NHibernateSessionModule` to the `<httpModules>` and `<modules>` config sections:
 
